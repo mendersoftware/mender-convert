@@ -7,8 +7,8 @@
     ":rebaseStalePrs"
   ],
 
-  // CODEOWNERS drives reviewer assignment. Keep CODEOWNERS complete.
-  "reviewersFromCodeOwners": true,
+  "reviewers": ["team:client-dependabot-reviewers"],
+  "reviewersFromCodeOwners": false,
 
   // chore(deps): <desc>, matching the old Dependabot prefix. CI files get ci: below.
   "semanticCommits": "enabled",
