@@ -126,13 +126,15 @@ disk_create_file_system_from_folder() {
         *) EXTRA_OPTS="" ;;
     esac
 
+    # With -d, the files end up in the same place in every build, which keeps delta updates small.
+    # rsync below adds the extended attributes, as it excludes security.selinux
     case "$4" in
         "ext4")
             MKFS_EXT4="/usr/bin/mkfs.ext4"
             if [ ! -f ${MKFS_EXT4} ]; then
                 MKFS_EXT4="/sbin/mkfs.ext4"
             fi
-            run_and_log_cmd "${MKFS_EXT4} -q -F ${2} ${EXTRA_OPTS}"
+            run_and_log_cmd "${MKFS_EXT4} -q -F -d ${1} -E no_copy_xattrs ${2} ${EXTRA_OPTS}"
             ;;
 
         "ext3")
@@ -140,7 +142,7 @@ disk_create_file_system_from_folder() {
             if [ ! -f ${MKFS_EXT3} ]; then
                 MKFS_EXT3="/sbin/mkfs.ext3"
             fi
-            run_and_log_cmd "${MKFS_EXT3} -q -F ${2} ${EXTRA_OPTS}"
+            run_and_log_cmd "${MKFS_EXT3} -q -F -d ${1} -E no_copy_xattrs ${2} ${EXTRA_OPTS}"
             ;;
 
         "xfs")
